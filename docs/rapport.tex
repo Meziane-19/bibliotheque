@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}\frenchsetup{og=«,fg=»}\usepackage{needspace}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,xcolor,listings,titlesec,caption,float}
+\usepackage[hidelinks]{hyperref}
+\definecolor{vert}{HTML}{1F3D36}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.5em}{}
+\graphicspath{{schemas/}{captures/}}
+\captionsetup{font=small}
+\lstset{language=Python,basicstyle=\ttfamily\small,frame=single,rulecolor=\color{gray!50},columns=fullflexible,keepspaces=true,
+ showstringspaces=false,aboveskip=8pt,belowskip=8pt,
+ literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {É}{{\'E}}1 {ê}{{\^e}}1}
+\captionsetup{skip=5pt}\setlength{\intextsep}{8pt}\titlespacing*{\section}{0pt}{12pt}{4pt}\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---- Informations de la première page ----
+\newcommand{\auteurs}{}   % Nom Prénom -- Groupe : affiché seulement si rempli
+\newcommand{\enseignant}{M. SOUALAH}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\noindent\colorbox{vert}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\vspace{7pt}\hspace{6pt}{\LARGE\bfseries Gestion d'une bibliothèque personnelle}\\[5pt]
+\hspace*{6pt}Rapport de TP -- Interfaces homme-machine -- Enseignant : \enseignant\ifx\auteurs\empty\else\\[3pt]\hspace*{6pt}\auteurs\fi\par\vspace{3pt}}}
+\vspace{4pt}
+
+\section{Contexte et besoins}
+Un collège possède une petite bibliothèque et veut suivre ses livres sur ordinateur. Chaque livre a un titre, un auteur, une année et un genre. Six tâches sont demandées : ajouter, rechercher, modifier et supprimer un livre, afficher toute la collection, quitter.
+
+L'application est écrite en Python avec Tkinter et SQLite, selon l'architecture MVC. Elle se lance avec \texttt{python3 main.py} et n'utilise que la bibliothèque standard.
+
+La conception suit le processus du cours : on part de l'utilisateur et de ses tâches, on en déduit une interface abstraite, puis une interface concrète, que l'on programme et que l'on évalue.
+
+\section{L'utilisateur}
+\subsection{Persona}
+Nous n'avons pas interrogé d'utilisateur. Le persona suivant est une hypothèse construite à partir du sujet.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+ & \textbf{Responsable de la bibliothèque du collège} & \textbf{Ce que cela impose à l'interface}\\\midrule
+Compétences & Utilise un ordinateur, ne connaît pas les bases de données & Mots du métier, aucun terme technique\\
+Objectif & Savoir vite si le collège possède un livre & Recherche accessible sans changer d'écran\\
+Habitudes & Recherche et ajoute souvent, supprime rarement & Champs et liste toujours visibles, suppression protégée\\
+Évolution & Gagne en rapidité avec le temps & Raccourcis clavier\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection{Scénario d'utilisation}
+Un exemplaire de \emph{Nedjma} arrive au collège. Le responsable veut savoir s'il est déjà enregistré.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Il tape « nedjma » dans le champ Titre et clique sur « Rechercher ». Le livre apparaît : il existe déjà.
+\item Il remarque que l'année est fausse. Il clique sur le livre : les quatre champs se remplissent.
+\item Il corrige l'année et clique sur « Modifier ». Un message confirme le changement.
+\item La liste complète revient. Il peut passer au livre suivant.
+\end{enumerate}
+Ce scénario enchaîne deux tâches, la recherche puis la modification. Il a guidé un choix important : une seule fenêtre, où le résultat d'une recherche peut être modifié sur place.
+
+\section{Modèle de tâches}
+Les tâches sont décrites avec les deux modèles du cours, HTA et MAD. Les numéros sont les mêmes dans les deux arbres.
+
+\subsection{Arbre HTA}
+Chaque tâche est décomposée en sous-tâches. Un plan, dans un cadre en pointillés, fixe leur ordre et leurs conditions.
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{1_taches_hta.pdf}
+\caption{Arbre HTA avec ses plans}\label{fig:hta}\end{figure}
+
+\subsection{Arbre MAD}
+Les constructeurs SEQ, ALT et PAR remplacent les plans, et la couleur indique qui agit. L'arbre montre aussi ce qui est facultatif (FAC) : l'année et le genre, que l'on ne connaît pas toujours.
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{1_taches_mad.pdf}
+\caption{Arbre MAD}\label{fig:taches}\end{figure}
+
+\subsection{Fiches MAD}
+\noindent
+\begin{minipage}[t]{.485\linewidth}\footnotesize
+\begin{tabularx}{\linewidth}[t]{@{}lY@{}}\toprule
+\multicolumn{2}{@{}l@{}}{\textbf{\color{vert}Tâche 1 : Ajouter un livre}}\\\midrule
+\textbf{But} & Enregistrer un nouveau livre\\
+\textbf{État initial} & L'application est ouverte, le livre n'est pas dans la base\\
+\textbf{Précondition} & L'utilisateur connaît au moins le titre et l'auteur\\
+\textbf{Corps} & SEQ (1.1, 1.2, 1.3, 1.4, 1.5) ; retour à 1.1 si une information est incorrecte\\
+\textbf{État final} & La liste complète est affichée, les champs sont vides\\
+\textbf{Post-condition} & Le livre est dans la base, une seule fois\\
+\bottomrule
+\end{tabularx}\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}\footnotesize
+\begin{tabularx}{\linewidth}[t]{@{}lY@{}}\toprule
+\multicolumn{2}{@{}l@{}}{\textbf{\color{vert}Tâche 2 : Rechercher des livres}}\\\midrule
+\textbf{But} & Retrouver un ou plusieurs livres\\
+\textbf{État initial} & L'application est ouverte\\
+\textbf{Précondition} & L'utilisateur connaît au moins un critère\\
+\textbf{Corps} & SEQ (2.1, 2.2, 2.3, 2.4)\\
+\textbf{État final} & La liste montre les livres trouvés, les critères restent dans les champs\\
+\textbf{Post-condition} & Chaque livre affiché correspond à tous les critères, la base est inchangée\\
+\bottomrule
+\end{tabularx}\end{minipage}\\[6pt]
+\begin{minipage}[t]{.485\linewidth}\footnotesize
+\begin{tabularx}{\linewidth}[t]{@{}lY@{}}\toprule
+\multicolumn{2}{@{}l@{}}{\textbf{\color{vert}Tâche 3 : Modifier un livre}}\\\midrule
+\textbf{But} & Corriger les informations d'un livre\\
+\textbf{État initial} & La liste contient au moins un livre\\
+\textbf{Précondition} & Le livre à corriger est dans la liste\\
+\textbf{Corps} & SEQ (3.1, 3.2, 3.3, 3.4, 3.5, 3.6) ; retour à 3.3 si une information est incorrecte\\
+\textbf{État final} & La liste complète est affichée, les champs sont vides\\
+\textbf{Post-condition} & La base contient les nouvelles informations et le même nombre de livres\\
+\bottomrule
+\end{tabularx}\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}\footnotesize
+\begin{tabularx}{\linewidth}[t]{@{}lY@{}}\toprule
+\multicolumn{2}{@{}l@{}}{\textbf{\color{vert}Tâche 4 : Supprimer un livre}}\\\midrule
+\textbf{But} & Retirer un livre de la bibliothèque\\
+\textbf{État initial} & La liste contient au moins un livre\\
+\textbf{Précondition} & Le livre à supprimer est dans la liste\\
+\textbf{Corps} & SEQ (4.1, 4.2, 4.3, 4.4, 4.5, 4.6) ; 4.5 et 4.6 seulement si « Oui »\\
+\textbf{État final} & Si « Oui », la liste complète est affichée ; si « Non », rien ne change\\
+\textbf{Post-condition} & Si « Oui », le livre n'est plus dans la base ; si « Non », il y est toujours\\
+\bottomrule
+\end{tabularx}\end{minipage}\\[6pt]
+\begin{minipage}[t]{.485\linewidth}\footnotesize
+\begin{tabularx}{\linewidth}[t]{@{}lY@{}}\toprule
+\multicolumn{2}{@{}l@{}}{\textbf{\color{vert}Tâche 5 : Afficher toute la collection}}\\\midrule
+\textbf{But} & Voir tous les livres\\
+\textbf{État initial} & L'application est ouverte, la liste est complète ou réduite par une recherche\\
+\textbf{Précondition} & Aucune\\
+\textbf{Corps} & SEQ (5.1, 5.2)\\
+\textbf{État final} & La liste complète est affichée, ou l'écran d'accueil si la base est vide ; les champs sont vides\\
+\textbf{Post-condition} & Tous les livres de la base sont affichés, la base est inchangée\\
+\bottomrule
+\end{tabularx}\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}\footnotesize
+\begin{tabularx}{\linewidth}[t]{@{}lY@{}}\toprule
+\multicolumn{2}{@{}l@{}}{\textbf{\color{vert}Tâche 6 : Quitter l'application}}\\\midrule
+\textbf{But} & Terminer le travail\\
+\textbf{État initial} & L'application est ouverte\\
+\textbf{Précondition} & Aucune\\
+\textbf{Corps} & SEQ (6.1, 6.2, 6.3, 6.4) ; 6.4 seulement si « Oui »\\
+\textbf{État final} & Si « Oui », la fenêtre est fermée ; si « Non », rien ne change\\
+\textbf{Post-condition} & Les livres enregistrés sont conservés dans la base\\
+\bottomrule
+\end{tabularx}\end{minipage}
+
+\section{IHM abstraite}
+L'arbre des tâches est découpé en espaces de travail. Avec un espace par tâche, l'utilisateur devrait changer d'écran entre la recherche et la modification de notre scénario. Or les tâches 1, 2 et 3 utilisent les mêmes informations, et les tâches 2 à 5 la même liste. Leurs espaces ont donc été regroupés, ce qui raccourcit les trajectoires d'interaction. Les numéros de la figure~\ref{fig:abstraite} renvoient aux arbres.
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{2_ihm_abstraite.pdf}
+\caption{Espaces de travail et enchaînements}\label{fig:abstraite}\end{figure}
+
+L'utilisateur peut saisir des informations puis déclencher une action, sélectionner un livre, ou lancer une commande globale. L'aide, absente du sujet, suit la règle 13 du cours.
+
+\section{IHM concrète}
+\subsection{Maquette et widgets}
+La maquette a été dessinée au format SVG. Chaque espace de travail devient un panneau de la fenêtre, et chaque objet devient un widget.
+
+\begin{figure}[H]\centering\fbox{\includegraphics[width=.7\linewidth]{3_maquette.png}}
+\caption{Maquette de la fenêtre « Bibliothèque personnelle »}\label{fig:maquette}\end{figure}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Espace ou objet abstrait} & \textbf{Widget Tkinter}\\\midrule
+Commandes globales & Trois \texttt{tk.Button} dans le menu de gauche\\
+Description du livre & Trois \texttt{ttk.Entry} et une \texttt{ttk.Combobox}, dans un \texttt{ttk.LabelFrame}\\
+Actions sur les livres & Quatre \texttt{ttk.Button}\\
+Collection, livre sélectionné & \texttt{ttk.Treeview} à quatre colonnes avec \texttt{ttk.Scrollbar} verticale\\
+Messages & \texttt{ttk.Label} en bas de la fenêtre\\
+Erreur, confirmation, information & \texttt{messagebox.showerror}, \texttt{askyesno} et \texttt{showinfo}\\\bottomrule
+\end{tabularx}\end{center}
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{4_widgets.pdf}
+\caption{Organisation des widgets}\label{fig:widgets}\end{figure}
+
+\subsection{Choix ergonomiques}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.3\hsize}Y>{\hsize=.7\hsize}Y@{}}\toprule
+\textbf{Choix} & \textbf{Justification dans le cours}\\\midrule
+Champs groupés dans un cadre avec une légende ; la touche Tab suit l'ordre de remplissage & Règle 6, regroupement\\
+Champ court pour l'année, longs pour le titre et l'auteur & Règle 11, taille des champs\\
+Étoile sur les champs obligatoires, exemple « ex : 1952 », liste des genres déjà utilisés & Bastien et Scapin, incitation\\
+« Modifier » et « Supprimer » grisés tant qu'aucun livre n'est sélectionné & Coutaz, règle 7 : prédire les erreurs\\
+« Non » par défaut avant une suppression & Règle 10, action destructrice\\
+Fond clair, texte foncé, doré réservé à l'action principale, à la sélection et au champ actif & Règle 12, couleurs\\
+Grands boutons d'action placés près des champs, « Quitter » isolé en bas à gauche & Loi de Fitts\\
+F2 ajouter, F3 rechercher, F4 modifier, Suppr supprimer, F5 afficher tous, Ctrl+Q quitter & Dualité clavier-souris\\\bottomrule
+\end{tabularx}\end{center}
+
+La règle 9 conseille les listes simples plutôt que déroulantes. Elle n'est pas suivie pour le genre, car une liste toujours ouverte aurait pris la place de la collection.
+
+\Needspace{9cm}
+\subsection{Une action analysée avec Norman : supprimer un livre}
+La théorie de l'action décrit sept étapes. Pour chacune, l'interface doit réduire l'effort de l'utilisateur, c'est-à-dire les gouffres d'exécution et d'évaluation.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=.85\hsize}Y>{\hsize=1.15\hsize}Y@{}}\toprule
+\textbf{Étape} & \textbf{Utilisateur} & \textbf{Aide de l'interface}\\\midrule
+1. But & Le livre perdu ne doit plus être dans la liste & --\\
+2. Intention & Supprimer ce livre & Le bouton « Supprimer » est visible, mais grisé : il manque quelque chose\\
+3. Spécification & Choisir le livre, puis cliquer sur « Supprimer » & Dès qu'un livre est choisi, le bouton devient actif et rouge\\
+4. Exécution & Clique, puis répond « Oui » & La question cite le titre du livre et prévient que l'action est définitive\\\midrule
+5. Perception & Voit la liste changer & Le livre disparaît, le nombre de livres diminue\\
+6. Interprétation & Comprend que la suppression est faite & Un message le dit et cite le titre\\
+7. Évaluation & Vérifie que le but est atteint & La liste complète est affichée\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection{Écrans obtenus}
+\begin{figure}[H]\centering
+\includegraphics[width=.47\linewidth]{vide.png}\quad\includegraphics[width=.47\linewidth]{recherche.png}\\[5pt]
+\includegraphics[width=.47\linewidth]{erreur.png}\quad\includegraphics[width=.47\linewidth]{suppression.png}
+\caption{Premier lancement, recherche « mouloud », année incorrecte, confirmation d'une suppression}\label{fig:captures}\end{figure}
+
+\section{Réalisation}
+\subsection{Architecture MVC}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYl@{}}\toprule
+\textbf{Fichier} & \textbf{Rôle} & \textbf{Méthodes principales}\\\midrule
+\texttt{Model.py} & Crée la table et exécute le SQL & \texttt{ajouter\_livre}, \texttt{rechercher}, \texttt{modifier},\\
+ & & \texttt{supprimer}, \texttt{tout\_afficher}\\
+\texttt{View.py} & Crée les widgets, lit et remplit les champs & \texttt{get\_inputs}, \texttt{set\_inputs}, \texttt{afficher\_liste}\\
+\texttt{Controller.py} & Reçoit les actions, vérifie la saisie, affiche les messages & \texttt{ajouter}, \texttt{saisie\_valide}, \texttt{erreur}\dots\\
+\texttt{main.py} & Crée les trois objets et lance la fenêtre & --\\\bottomrule
+\end{tabularx}\end{center}
+
+\begin{figure}[H]\centering\includegraphics[width=.72\linewidth]{5_mvc.pdf}
+\caption{Ajout d'un livre, du clic au message}\label{fig:mvc}\end{figure}
+
+Dans le schéma du cours, la vue peut interroger le modèle. Le sujet interdit à la vue tout accès à la base : ici, les données passent toujours par le contrôleur.
+
+\subsection{Trois points techniques}
+\textbf{Une recherche sans piège d'accents.} Avec \texttt{LIKE}, SQLite distingue « É » et « é ». La fonction \texttt{simplifier} enlève les majuscules et les accents, dans la base et dans le critère : « l'etranger » trouve « L'Étranger ». Elle sert aussi au tri et à la détection des doublons.
+
+\needspace{4\baselineskip}
+\begin{lstlisting}
+def simplifier(texte):
+    lettres = unicodedata.normalize("NFD", str(texte).lower())
+    return "".join(c for c in lettres if not unicodedata.combining(c))
+\end{lstlisting}
+
+\textbf{Des requêtes sûres.} Les valeurs sont transmises à SQLite avec des \texttt{?}, jamais collées dans la requête. Une apostrophe dans un titre ne pose donc aucun problème, et l'injection SQL est évitée.
+
+\textbf{Un seul chemin pour la souris et le clavier.} Un raccourci actionne le bouton lui-même, avec \texttt{invoke()}. Un bouton grisé reste ainsi sans effet dans les deux cas.
+
+\Needspace{10cm}
+\section{Vérification et évaluation}
+\subsection{Tests}
+Un script a actionné les boutons et les touches de l'application sur une base de cinq livres. Tous les résultats sont conformes.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.05\hsize}Y>{\hsize=.95\hsize}Y@{}}\toprule
+\textbf{Tâche} & \textbf{Cas testé} & \textbf{Résultat obtenu}\\\midrule
+Ajouter & Cinq livres corrects & Cinq livres dans la liste, triés par titre\\
+ & Sans auteur ; année « abc » ou « 99999 » & Message d'erreur, rien n'est ajouté\\
+ & Livre déjà présent & « Ce livre existe déjà. »\\
+Rechercher & « camus » ; « l'etranger » sans accent & Deux livres ; « L'Étranger »\\
+ & Aucun critère ; aucun résultat & Message adapté à chaque cas\\
+Modifier & Livre sélectionné, année changée & Nouvelle année dans la liste\\
+ & F4 sans sélection & Aucun effet, le bouton est grisé\\
+Supprimer & Réponse « Non », puis « Oui » & Livre conservé, puis supprimé\\
+ & Touche Suppr dans un champ & Un caractère effacé, aucun livre supprimé\\
+Afficher tous & Après une recherche & Collection complète, champs vides\\
+Quitter & Réponse « Non », puis « Oui » & Fenêtre conservée, puis fermée\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection{Évaluation heuristique}
+L'interface est comparée aux dix recommandations de Nielsen. Cette évaluation est analytique : aucun utilisateur n'y a participé.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1\hsize}Yl@{}}\toprule
+\textbf{Recommandation} & \textbf{Dans l'application} & \textbf{Bilan}\\\midrule
+1. Statut visible & Titre de la page, nombre de livres, message après chaque action & Respectée\\
+2. Monde réel & Mots du métier & Respectée\\
+3. Contrôle et liberté & Confirmations, Échap pour repartir de zéro ; pas d'annulation après coup, pas de personnalisation & Partielle\\
+4. Standards & F1 pour l'aide, Suppr pour supprimer & Respectée\\
+5. Prévention des erreurs & Boutons grisés, champs obligatoires signalés & Respectée\\
+6. Reconnaître & Tout est visible dans une fenêtre, les genres connus sont proposés & Respectée\\
+7. Flexibilité & Boutons pour débuter, raccourcis pour aller vite & Respectée\\
+8. Minimalisme & Quatre champs, sept boutons, une liste & Respectée\\
+9. Aide sur les erreurs & Le message dit quoi corriger, le curseur va dans le bon champ & Respectée\\
+10. Documentation & Aide générale ; pas d'info-bulles & Partielle\\\bottomrule
+\end{tabularx}\end{center}
+
+\section{Bilan}
+Les six tâches fonctionnent, à la souris comme au clavier, et l'interface découle du modèle de tâches. Quatre limites restent :
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item un livre supprimé ne peut pas être récupéré ;
+\item les couleurs et la taille du texte ne sont pas réglables ;
+\item le contrôleur règle directement certains widgets de la vue, alors qu'une séparation plus stricte passerait par des méthodes de la vue ;
+\item l'interface n'a pas été essayée par de vrais utilisateurs. C'est la première chose à faire ensuite.
+\end{itemize}
+\end{document}
