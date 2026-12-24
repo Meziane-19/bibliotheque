@@ -1,0 +1,24 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\definecolor{vert}{HTML}{1F3D36}\definecolor{laiton}{HTML}{B07D2B}\definecolor{fond}{HTML}{F7F6F2}\definecolor{ciel}{HTML}{CFE6F5}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{document}
+\begin{tikzpicture}[
+  c/.style={draw=vert,fill=vert,text=white,font=\small,minimum height=10mm,align=center,text width=33mm},
+  w/.style={draw=vert,fill=fond,font=\footnotesize,minimum height=9mm,align=center,text width=33mm},l/.style={draw=vert}]
+\node[c,text width=70mm] (v) at (8.4,0) {\textbf{View} (tk.Tk)\\« Bibliothèque personnelle »};
+\node[c] (m) at (0,-1.9) {\textbf{Menu}\\(tk.Frame)}; \node[c] (p) at (12.6,-1.9) {\textbf{Page}\\(tk.Frame)};
+\draw[l] (v.south) -- ++(0,-.4) -| (m.north); \draw[l] (v.south) -- ++(0,-.4) -| (p.north);
+\foreach \n/\x/\t in {i/4.2/{\textbf{Titre}\\(tk.Frame)},s/8.4/{\textbf{Saisie}\\(ttk.LabelFrame)},a/12.6/{\textbf{Actions}\\(tk.Frame)},t/16.8/{\textbf{Liste}\\(tk.Frame)},e/21/{\textbf{Message}\\(tk.Frame)}}
+ {\node[c] (\n) at (\x,-3.8) {\t}; \draw[l] (p.south) -- ++(0,-.45) -| (\n.north);}
+\foreach \pere/\y/\k/\n in {
+ m/-5.3/1/tk.Label : nom de l'application,m/-6.4/2/tk.Button : Afficher tous,m/-7.5/3/tk.Button : Aide,m/-8.6/4/tk.Button : Quitter,
+ i/-5.3/1/{ttk.Label : titre de la page},i/-6.4/2/ttk.Label : nombre de livres,
+ s/-5.3/1/{5 ttk.Label : légendes\\et exemple d'année},s/-6.4/2/{3 ttk.Entry :\\titre, auteur, année},s/-7.5/3/ttk.Combobox : genre,
+ a/-5.3/1/ttk.Button : Ajouter,a/-6.4/2/ttk.Button : Rechercher,a/-7.5/3/ttk.Button : Modifier,a/-8.6/4/ttk.Button : Supprimer,
+ t/-5.3/1/ttk.Treeview : 4 colonnes,t/-6.4/2/ttk.Scrollbar : verticale,t/-7.5/3/{tk.Label : accueil\\(bibliothèque vide)},
+ e/-5.3/1/ttk.Label : dernier message,e/-6.4/2/ttk.Label : « F1 : aide »}
+ {\node[w] (\pere\k) at (\pere |- 0,\y) {\n}; \draw[l] (\pere.west) -- ++(-.12,0) |- (\pere\k.west);}
+\end{tikzpicture}
+\end{document}

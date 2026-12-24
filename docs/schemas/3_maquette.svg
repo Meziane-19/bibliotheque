@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<rect id="fenetre" x="0" y="0" width="1200" height="700" fill="#F7F6F2" stroke="#F7F6F2"/>
+<rect id="menu" x="0" y="0" width="220" height="700" fill="#1F3D36" stroke="#1F3D36"/>
+<text x="22" y="48" font-family="Noto Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#FFFFFF" text-anchor="start">Bibliothèque</text>
+<text x="22" y="74" font-family="Noto Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#FFFFFF" text-anchor="start">personnelle</text>
+<text x="20" y="138" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#FFFFFF" text-anchor="start">Afficher tous</text>
+<text x="20" y="181" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#FFFFFF" text-anchor="start">Aide</text>
+<text x="20" y="669" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#FFFFFF" text-anchor="start">Quitter</text>
+<text x="252" y="41" font-family="Noto Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#22302C" text-anchor="start">Tous les livres</text>
+<text x="1168" y="43" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#66736F" text-anchor="end">12 livre(s) sur 12</text>
+<text x="250" y="76" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#22302C" text-anchor="start">Informations du livre (* obligatoire)</text>
+<rect id="saisie" x="250" y="85" width="918" height="108" fill="none" stroke="#D5D8D3"/>
+<text x="334" y="123" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="end">Titre* :</text>
+<rect id="champ_Titre" x="342" y="102" width="538" height="32" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="349" y="123" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">L'Étranger</text>
+<text x="334" y="166" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="end">Auteur* :</text>
+<rect id="champ_Auteur" x="342" y="145" width="538" height="32" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="349" y="166" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Albert Camus</text>
+<text x="942" y="123" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="end">Année :</text>
+<rect id="champ_Année" x="950" y="102" width="108" height="32" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="957" y="123" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">1942</text>
+<text x="942" y="166" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="end">Genre :</text>
+<rect id="champ_Genre" x="950" y="145" width="207" height="32" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="957" y="166" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Roman</text>
+<text x="1080" y="123" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#66736F" text-anchor="start">ex : 1952</text>
+<path id="fleche_genre" d="M1143 158 l10 0 l-5 7 z" fill="#22302C"/>
+<rect id="btn_Ajouter" x="250" y="207" width="136" height="37" fill="#B07D2B" stroke="#D5D8D3"/>
+<text x="318" y="231" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ajouter</text>
+<rect id="btn_Rechercher" x="397" y="207" width="136" height="37" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="465" y="231" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#22302C" text-anchor="middle">Rechercher</text>
+<rect id="btn_Modifier" x="544" y="207" width="136" height="37" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="612" y="231" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#22302C" text-anchor="middle">Modifier</text>
+<rect id="btn_Supprimer" x="691" y="207" width="136" height="37" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="759" y="231" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#A32A2A" text-anchor="middle">Supprimer</text>
+<rect id="liste" x="250" y="258" width="918" height="392" fill="#FFFFFF" stroke="#D5D8D3"/>
+<rect id="entete" x="250" y="258" width="904" height="37" fill="#E9EBE6" stroke="#D5D8D3"/>
+<text x="261" y="283" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#22302C" text-anchor="start">Titre ▲</text>
+<text x="596" y="283" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#22302C" text-anchor="start">Auteur</text>
+<text x="866" y="283" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#22302C" text-anchor="start">Année</text>
+<text x="955" y="283" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#22302C" text-anchor="start">Genre</text>
+<text x="256" y="317" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Apprendre à programmer avec Python</text>
+<text x="591" y="317" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Gérard Swinnen</text>
+<text x="861" y="317" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">2012</text>
+<text x="950" y="317" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Informatique</text>
+<text x="256" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Bases de données</text>
+<text x="591" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Georges Gardarin</text>
+<text x="861" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">2003</text>
+<text x="950" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Informatique</text>
+<rect id="ligne_selectionnee" x="251" y="363" width="903" height="34" fill="#B07D2B" stroke="#B07D2B"/>
+<text x="256" y="385" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#FFFFFF" text-anchor="start">L'Étranger</text>
+<text x="591" y="385" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#FFFFFF" text-anchor="start">Albert Camus</text>
+<text x="861" y="385" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#FFFFFF" text-anchor="start">1942</text>
+<text x="950" y="385" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#FFFFFF" text-anchor="start">Roman</text>
+<text x="256" y="419" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">La Colline oubliée</text>
+<text x="591" y="419" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Mouloud Mammeri</text>
+<text x="861" y="419" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">1952</text>
+<text x="950" y="419" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Roman</text>
+<text x="256" y="453" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">La Grande Maison</text>
+<text x="591" y="453" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Mohammed Dib</text>
+<text x="861" y="453" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">1952</text>
+<text x="950" y="453" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Roman</text>
+<text x="256" y="487" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Le Fils du pauvre</text>
+<text x="591" y="487" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Mouloud Feraoun</text>
+<text x="861" y="487" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">1950</text>
+<text x="950" y="487" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Roman</text>
+<text x="256" y="521" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Le Langage C</text>
+<text x="591" y="521" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Kernighan et Ritchie</text>
+<text x="861" y="521" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">1978</text>
+<text x="950" y="521" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Informatique</text>
+<text x="256" y="555" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Le Petit Prince</text>
+<text x="591" y="555" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Antoine de Saint-Exupéry</text>
+<text x="861" y="555" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">1943</text>
+<text x="950" y="555" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Conte</text>
+<text x="256" y="589" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Les Fleurs du mal</text>
+<text x="591" y="589" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Charles Baudelaire</text>
+<text x="861" y="589" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">1857</text>
+<text x="950" y="589" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Poésie</text>
+<text x="256" y="623" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Les Hirondelles de Kaboul</text>
+<text x="591" y="623" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Yasmina Khadra</text>
+<text x="861" y="623" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">2002</text>
+<text x="950" y="623" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#22302C" text-anchor="start">Roman</text>
+<rect id="scrollbar" x="1155" y="258" width="13" height="392" fill="#F7F6F2" stroke="#D5D8D3"/>
+<rect id="curseur" x="1157" y="272" width="9" height="300" fill="#D5D8D3" stroke="#D5D8D3"/>
+<text x="1168" y="679" font-family="Noto Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#66736F" text-anchor="end">F1 : aide</text>
+</svg>

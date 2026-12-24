@@ -1,0 +1,24 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\definecolor{vert}{HTML}{1F3D36}\definecolor{laiton}{HTML}{B07D2B}
+\begin{document}
+\begin{tikzpicture}[a/.style={-{Stealth},thick},r/.style={-{Stealth},thick,dashed},n/.style={font=\footnotesize,above,midway}]
+\foreach \x/\n in {0/Utilisateur,5/View,10/Controller,15/Model,19/SQLite}{
+ \node[draw=vert,fill=vert,text=white,font=\bfseries\small,minimum width=26mm,minimum height=8mm] at (\x,0) {\n};
+ \draw[dashed,vert!60] (\x,-.4) -- (\x,-8.6);}
+\draw[a] (0,-1.1) -- (5,-1.1) node[n] {remplit les champs};
+\draw[a] (0,-1.9) -- (5,-1.9) node[n] {clique sur « Ajouter »};
+\draw[a] (5,-1.9) -- (10,-1.9) node[n] {ajouter()};
+\draw[a] (10,-2.7) -- (5,-2.7) node[n] {get\_inputs()};
+\draw[r] (5,-3.5) -- (10,-3.5) node[n] {titre, auteur, année, genre};
+\draw[a] (10,-4) -- (11,-4) -- (11,-4.5) -- (10,-4.5); \node[font=\footnotesize,anchor=west] at (11.05,-4.25) {saisie\_valide()};
+\draw[a] (10,-5.3) -- (15,-5.3) node[n] {livre\_existe(), ajouter\_livre()};
+\draw[a] (15,-5.3) -- (19,-5.3) node[n] {SELECT, INSERT};
+\draw[a] (10,-6.1) -- (15,-6.1) node[n] {tout\_afficher()};
+\draw[a] (15,-6.1) -- (19,-6.1) node[n] {SELECT};
+\draw[r] (15,-6.9) -- (10,-6.9) node[n] {liste des livres};
+\draw[a] (10,-7.5) -- (5,-7.5) node[n] {afficher\_liste(livres)};
+\draw[a] (10,-8.3) -- (0,-8.3) node[font=\footnotesize,above,pos=.75] {informer() : message d'ajout réussi};
+\end{tikzpicture}
+\end{document}
