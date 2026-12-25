@@ -1,3 +1,4 @@
+import re
 from datetime import date
 from tkinter import messagebox
 
@@ -107,7 +108,7 @@ class Controller:
             return self.erreur("Le titre est obligatoire.", self.view.champ_titre)
         if auteur == "":
             return self.erreur("L'auteur est obligatoire.", self.view.champ_auteur)
-        if annee != "" and not (annee.isdecimal() and 1 <= int(annee) <= annee_max):
+        if annee != "" and not (re.fullmatch("[0-9]{1,4}", annee) and 1 <= int(annee) <= annee_max):
             return self.erreur(f"L'année doit être un nombre entre 1 et {annee_max}.", self.view.champ_annee)
         if self.model.livre_existe(titre, auteur, annee, id_livre):
             return self.erreur("Ce livre existe déjà.", self.view.champ_titre)
